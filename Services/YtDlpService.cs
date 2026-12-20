@@ -15,36 +15,44 @@ public class YtDlpService : IMediaService
 
     // ---------- video details ----------
 
-    public async Task<MediaDetails?> GetMediaAsync(string url, CancellationToken ct = default)
+    public async Task<MediaDetails?> GetMediaAsync(
+    string url, CancellationToken ct = default)
+{
+    var info = NewProcess(
+        "--js-runtimes", "node",
+        "--no-playlist",
+        "-J",
+        "--", url
+    );
+
+    var (exitCode, output, error) =
+        await RunAsync(info, TimeSpan.FromSeconds(30), ct);
+
+    if (exitCode != 0)
     {
-        var info = NewProcess("--no-playlist", "-J", "--", url);
-
-        var (exitCode, output, error) = await RunAsync(info, TimeSpan.FromSeconds(30), ct);
-        if (exitCode != 0)
-        {
-            logger.LogWarning("yt-dlp info failed: {Error}", error);
-            return null;
-        }
-
-        try
-        {
-            using JsonDocument doc = JsonDocument.Parse(output);
-            JsonElement root = doc.RootElement;
-
-            return new MediaDetails
-            {
-                Title = GetString(root, "title") ?? "Untitled",
-                Platform = GetString(root, "extractor_key") ?? "",
-                ThumbnailUrl = GetString(root, "thumbnail") ?? "",
-                OriginalUrl = url
-            };
-        }
-        catch (JsonException ex)
-        {
-            logger.LogWarning(ex, "Could not parse yt-dlp output");
-            return null;
-        }
+        logger.LogWarning("yt-dlp info failed: {Error}", error);
+        return null;
     }
+
+    try
+    {
+        using JsonDocument doc = JsonDocument.Parse(output);
+        JsonElement root = doc.RootElement;
+
+        return new MediaDetails
+        {
+            Title = GetString(root, "title") ?? "Untitled",
+            Platform = GetString(root, "extractor_key") ?? "",
+            ThumbnailUrl = GetString(root, "thumbnail") ?? "",
+            OriginalUrl = url
+        };
+    }
+    catch (JsonException ex)
+    {
+        logger.LogWarning(ex, "Could not parse yt-dlp output");
+        return null;
+    }
+}
 
     // ---------- download with progress ----------
 
