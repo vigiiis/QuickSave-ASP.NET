@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Save YouTube and Instagram videos";
+}
+
+<section class="hero">
+    <h1>Save a video from a link</h1>
+    <p class="lede">Paste a YouTube or Instagram link. We find the video and give you an MP4 to keep.</p>
+
+    @if (ViewData["Error"] is string error)
+    {
+        <div class="alert" role="alert">@error</div>
+    }
+
+    <form action="/Home/Download" method="post" data-loading="Finding video…">
+        @Html.AntiForgeryToken()
+        <div class="link-bar">
+            <label for="url" class="visually-hidden">Video link</label>
+            <input id="url" type="url" name="url" required autocomplete="off" inputmode="url"
+                   placeholder="https://www.youtube.com/watch?v=…" />
+            <button type="submit" class="btn">Find video</button>
+        </div>
+    </form>
+
+    <p class="hint">Works with YouTube and Instagram links. Files up to 200 MB.</p>
+</section>
+
+<section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol class="steps">
+        <li>
+            <strong>Paste the link</strong>
+            <span>Copy it from the share menu or the address bar.</span>
+        </li>
+        <li>
+            <strong>Check the preview</strong>
+            <span>Make sure the title and thumbnail match your video.</span>
+        </li>
+        <li>
+            <strong>Download the MP4</strong>
+            <span>The file saves straight to your device.</span>
+        </li>
+    </ol>
+</section>
+
+<p class="note">Only download videos you made or have permission to save.</p>

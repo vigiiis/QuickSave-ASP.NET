@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Paste a YouTube or Instagram link and save the video as an MP4." />
+    <meta name="theme-color" content="#2b4bff" />
+    <title>@ViewData["Title"] - QuickSave</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="9" fill="currentColor" />
+                    <path d="M16 8v10m0 0l-4-4m4 4l4-4M9 23h14" fill="none" stroke-width="2.4"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                QuickSave
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; @DateTime.Now.Year QuickSave. Not affiliated with YouTube or Instagram.</span>
+            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

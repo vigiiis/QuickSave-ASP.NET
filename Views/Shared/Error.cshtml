@@ -1,0 +1,16 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+
+<section class="prose">
+    <h1>Something went wrong</h1>
+    <p>We couldn't finish that request. Go back to the home page and try again.</p>
+
+    @if (Model.ShowRequestId)
+    {
+        <p>If it keeps happening, include this request ID when you report it: <code>@Model.RequestId</code></p>
+    }
+
+    <a class="btn" href="/">Back to home</a>
+</section>

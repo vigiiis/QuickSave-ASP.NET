@@ -1,0 +1,64 @@
+@model QuickSave.Models.MediaDetails
+@{
+    ViewData["Title"] = "Ready to download";
+}
+
+<h1 class="page-title">Ready to download</h1>
+
+<article class="preview">
+    <div class="thumb">
+        @if (!string.IsNullOrEmpty(Model.ThumbnailUrl))
+        {
+            <img src="@Model.ThumbnailUrl" referrerpolicy="no-referrer" alt="Thumbnail for @Model.Title" />
+        }
+        else
+        {
+            <span class="thumb-empty">No thumbnail available</span>
+        }
+    </div>
+
+    <div>
+        <h2 class="media-title">@Model.Title</h2>
+
+        <dl class="meta">
+            <dt>Platform</dt>
+            <dd>@Model.Platform</dd>
+            <dt>Format</dt>
+            <dd>@Model.Format.ToUpperInvariant()</dd>
+        </dl>
+
+        <div id="download-error" class="alert" role="alert" hidden></div>
+
+        @* Without JavaScript this posts to SaveVideo. With JavaScript, site.js
+           starts a background job and shows the progress bar below. *@
+        <form action="/Home/SaveVideo" method="post"
+              data-progress="/Home/StartDownload"
+              data-status="/Home/Progress"
+              data-file="/Home/GetFile"
+              data-cancel="/Home/Cancel">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="url" value="@Model.OriginalUrl" />
+            <div class="actions">
+                <button type="submit" class="btn">Download MP4</button>
+                <a class="link-quiet" href="/">Use a different link</a>
+            </div>
+        </form>
+
+        <div id="progress" class="progress" hidden>
+            <div class="progress-head">
+                <span id="progress-stage" aria-live="polite">Starting…</span>
+                <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-labelledby="progress-stage"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="progress-foot">
+                <span id="progress-detail"></span>
+                <button type="button" id="progress-cancel" class="link-quiet">Cancel</button>
+            </div>
+        </div>
+
+        <p class="fineprint">Keep this page open until the download starts.</p>
+    </div>
+</article>
